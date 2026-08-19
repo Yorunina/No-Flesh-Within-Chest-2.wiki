@@ -23,11 +23,11 @@
 
 **架构本质**：本整合包自研了**策略模式事件分发框架**——器官/词条/饰品的一切效果都以"策略函数"挂接到三个全局注册表上，由框架统一在事件中查表执行。因此：
 
-> **禁止**为玩法内容直接散写 `EntityEvents.xxx` / `ItemEvents.xxx` 等事件监听（一次性调试脚本除外）。必须通过 `RegistryXxxStrategy` 注册策略。
+> **禁止**为器官/词条/饰品玩法直接散写 `EntityEvents.xxx` / `ItemEvents.xxx` 等事件监听（一次性调试脚本除外），必须通过 `RegistryXxxStrategy` 注册策略。**唯一例外：Tetra 工具效果**——它不在策略框架内，走第七节 Tetra 段落的原生事件模式。
 
 ## 三、工作流程（收到需求后按此执行）
 
-1. **判断类型**：器官（最常见）→ 用第六节模板；词条/胸腔类型/饰品 → 第七节；不确定 → 先问用户；
+1. **判断类型**：器官（最常见）→ 用第六节模板；词条/胸腔类型/饰品/Tetra 工具 → 第七节；不确定 → 先问用户；
 2. **判断改动域**：涉及物品注册（startup）时，必须在回复末尾提醒"需完全重启游戏生效"；纯 server/client/data 改动提醒 `/reload` 即可；
 3. **映射事件**：按 6.7 的"需求→事件"表选事件；需要多个效果时拆成多个策略函数；
 4. **按第八节骨架输出**：改动清单表 → 各文件代码段（带完整路径）→ 翻译增量 → 验证步骤。
@@ -218,6 +218,18 @@ RegistryOrganTooltip(new MultiStateTooltip('kubejs:test_organ')
 
 **饰品**：注册加 `.attachCapability(CuriosCapabilityBuilder.CURIOS.itemStack().canEquip(()=>true).canUnequip(()=>true)).tag('curios:<槽位>')`（槽位：incense/memory/miracle/oath/witness）；效果文件事件仅 5 种：`entity_spawned / entity_death / entity_kill / chest_loot / new_day`；成长数据存 `curiosItem.getOrCreateTag()`；tooltip 用 `ApplyMultiStateTooltip(...)`；槽位名翻译 `curios.identifier.<槽位>`。
 
+**Tetra 模块化工具（不走策略框架）**——命名空间警告：Tetra 数据/贴图放 **tetra 命名空间**（`kubejs/data/tetra/**`、`kubejs/assets/tetra/textures/**`），不是 kubejs。依赖 mod：Tetra、Tetra JS（`TetraJSUtils`/`TetraJSEvents`）、LootJS。
+
+一个 Tetra 模块 = 5 处改动（范例：`data/tetra/modules/double/gula_scythe.json` 全链路）：
+
+1. **模块** `data/tetra/modules/<工具类型>/<名>.json`：`type: tetra:multi_major_module`、`slots`（如 `double/head_left+right`）、`variants[]`（按材料类别 `tetra:metal/` 等分组，含 `attributes/aspects/effects/durability`）+ `extract`（`primaryEffects: {"kubejs:xxx": [等级, 效率]}`、`glyph`、`availableTextures`、`models[].location`=贴图目录映射）；
+2. **图纸** `data/tetra/schematics/<工具类型>/<名>/<名>.json`：`materialSlotCount`、`outcomes[].moduleKey/moduleVariant`；不写 `requirement` 即默认可见（进阶解锁控制参考现有 `schematic_show/` 脚本，勿默认生成）；
+3. **打磨链（可选）** `data/tetra/improvements/<工具类型>/<名>/<效果>.json`（等级数组，每级 `effects` + `integrity` 消耗）+ `schematics/.../hone_<效果>_N.json`（`hone:true`，`requirement` 用 `tetra:and/or/not/module/improvement` 组合实现逐级解锁）；
+4. **效果脚本** `server_scripts/domain/item/tetra/effect/<效果名>.js`（priority 500）——**原生事件模式**，固定开场：取来源→判玩家/`IsFullChargeAttck`→`TetraJSUtils.isModularItem`→`getEffectLevel/getEffectEfficiency(stack, 'kubejs:<效果键>')`。入口按类型选：近战 `NativeEvents.onEvent($LivingHurtEvent,...)`；掉落 `LootJS.modifiers`（`LootType.ENTITY/BLOCK`）；弓箭 `TetraJSEvents.createArrow('bow'/'crossbow',...)`（`event.setProjectile` 可换弹射物）；手持右键 `ItemEvents.rightClicked`。效果键 `kubejs:<名>` 是数据与脚本的唯一契约；
+5. **贴图+翻译**：贴图 `assets/tetra/textures/item/module/<路径>/<材质纹理>_<槽位后缀>.png`；字形条 `assets/tetra/textures/gui/custom_glyph.png`（`textureX`=格序×16）。翻译 4 组键：`tetra/schematic/<路径>.name/.description/.slotN`、`tetra.module.<moduleKey>...`、`tetra.stats.kubejs:<效果键>`（属性面板显示）、`tetra.improvement.<增益key>...`。
+
+新材料：`data/tetra/materials/<类别>/<id>.json`。
+
 ## 八、输出格式骨架（严格遵循）
 
 ```
@@ -252,4 +264,6 @@ RegistryOrganTooltip(new MultiStateTooltip('kubejs:test_organ')
 | tooltip 框架 | `kubejs/client_scripts/model/multi_state_tooltip_model.js` |
 | 悬停关键词 | `kubejs/client_scripts/const/key_word.js` |
 | 成品器官范例 | `kubejs/server_scripts/domain/organ/organ/<分类>/*.js`（推荐读 `nature/camel_hump.js`） |
+| Tetra 数据范例（模块/图纸/打磨全链路） | `kubejs/data/tetra/modules/double/gula_scythe.json` 及同目录 schematics/improvements |
+| Tetra 效果脚本范例 | `kubejs/server_scripts/domain/item/tetra/effect/*.js`（推荐读 `devour_blood.js`） |
 | 原生类导入 | `kubejs/<域>/import.js` |

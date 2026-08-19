@@ -10,6 +10,7 @@
 | [精英怪词条添加教程](zh-cn/Champion-Affix-Tutorial.md) | 为精英怪框架添加新词条：策略函数、赋予方式、Jade 颜色显示 | `server_scripts` · `client_scripts` |
 | [胸腔类型添加教程](zh-cn/Chest-Cavity-Type-Tutorial.md) | 定义新的 `cc_inventory_types` GUI 布局、绑定生物默认器官、生成对应注射器 | `data` · `startup_scripts` |
 | [饰品添加教程](zh-cn/Curios-Tutorial.md) | 添加饰品（熏香/记忆/奇迹等槽位）与 CuriosStrategy 策略效果 | `startup_scripts` · `server_scripts` · `client_scripts` |
+| [Tetra 工具添加教程](zh-cn/Tetra-Tool-Tutorial.md) | 自定义 Tetra 模块化工具：模块/图纸/打磨数据包、效果脚本、贴图与图标 | `data` · `startup_scripts` · `server_scripts` · `assets` |
 
 > 建议从**器官添加教程**入手——器官系统是本整合包的核心，其余系统的事件框架与之同构。
 
