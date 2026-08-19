@@ -141,7 +141,7 @@ ItemEvents.rightClicked('stick', event => {
 
 说明：
 
-- **先写 `champion` 标签、再加入世界**——实体入世触发 `entity_spawned` 事件时策略就能读到词条并生效；
+- **先写 `champion` 标签、再加入世界**——实体进入世界触发 `entity_spawned` 事件时策略就能读到词条并生效；
 - KubeJS 允许同一物品注册多个右键监听，与 debug.js 里已有的木棍监听互不干扰；
 - 想同时测多条词条，往 `championTag` 里多 `putInt` 几个键即可；
 - 想换测试生物，改 `createEntity('minecraft:zombie')` 的实体 ID。
