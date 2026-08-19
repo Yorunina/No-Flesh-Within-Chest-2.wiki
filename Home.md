@@ -6,7 +6,7 @@
 
 | 教程 | 内容 | 涉及目录 |
 |---|---|---|
-| [器官添加教程](zh-cn/Organ-Tutorial.md) | 注册一个器官物品：分数数据、事件效果、tooltip、翻译、贴图的完整流程 | `startup_scripts` · `server_scripts` · `client_scripts` |
+| [器官添加教程](zh-cn/Organ-Tutorial.md) | 注册一个器官物品：器官属性、事件效果、tooltip、翻译、贴图的完整流程 | `startup_scripts` · `server_scripts` · `client_scripts` |
 | [精英怪词条添加教程](zh-cn/Champion-Affix-Tutorial.md) | 为精英怪框架添加新词条：策略函数、赋予方式、Jade 颜色显示 | `server_scripts` · `client_scripts` |
 | [胸腔类型添加教程](zh-cn/Chest-Cavity-Type-Tutorial.md) | 定义新的 `cc_inventory_types` GUI 布局、绑定生物默认器官、生成对应注射器 | `data` · `startup_scripts` |
 | [饰品添加教程](zh-cn/Curios-Tutorial.md) | 添加饰品（熏香/记忆/奇迹等槽位）与 CuriosStrategy 策略效果 | `startup_scripts` · `server_scripts` · `client_scripts` |

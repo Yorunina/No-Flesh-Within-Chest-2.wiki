@@ -4,7 +4,7 @@
 
 本指南只有一个目标：**让你最快亲手添加一个可用的器官**。不讲 JavaScript 语法，不讲框架原理，照抄照做即可。
 
-我们将从零添加一个**测试器官**（`kubejs:test_organ`）：提供 +2 耐力，装进胸腔后**每秒回复少量生命**。麻雀虽小五脏俱全——注册、分数、事件效果、提示、翻译全流程都会走一遍。
+我们将从零添加一个**测试器官**（`kubejs:test_organ`）：提供 +2 耐力，装进胸腔后**每秒回复少量生命**。麻雀虽小五脏俱全——注册、器官属性、事件效果、提示、翻译全流程都会走一遍。
 
 ## 全流程图
 
@@ -116,7 +116,7 @@ RegistryOrganStrategy(
 
 完整事件列表见 [organ_strategy_model.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/model/organ/organ_strategy_model.js) 顶部注释；参考成品器官直接翻同目录下的其他 `.js` 文件。
 
-**分数有哪些可加？** `chestcavity:` 开头的是原版分数（`strength` 力量、`endurance` 耐力、`speed` 速度、`health` 生命、`defense` 防御、`luck` 幸运等）；`kubejs:` 开头的是整合包扩展（`crit_chance` 暴击率、`magic_capacity` 法术容量、`roll_energy` 翻滚能量等）。完整列表见 [organ_item_model.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/model/organ/organ_item_model.js) 顶部。
+**器官属性有哪些可加？** `chestcavity:` 开头的是原版器官属性（`strength` 力量、`endurance` 耐力、`speed` 速度、`health` 生命、`defense` 防御、`luck` 幸运等）；`kubejs:` 开头的是整合包扩展（`crit_chance` 暴击率、`magic_capacity` 法术容量、`roll_energy` 翻滚能量等）。完整列表见 [organ_item_model.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/model/organ/organ_item_model.js) 顶部。
 
 ---
 

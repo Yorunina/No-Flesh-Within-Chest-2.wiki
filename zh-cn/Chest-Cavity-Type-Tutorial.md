@@ -122,7 +122,7 @@ flowchart TD
 字段说明：
 
 - `defaultChestCavity`：**生物生成时自带的固定器官**。`item` 是器官物品 ID，`position` 是槽位编号（对应第一步 `slotDefinitions` 的数组下标，**不必填满**——[ignis.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/data/kubejs/cc_types/relics/ignis.json) 只填了 1 个器官）；
-- `baseOrganScores`：基础器官分数加成，一般保持 `[]`；
+- `baseOrganScores`：基础器官属性加成，一般保持 `[]`；
 - `inventoryType`：指向第一步定义的布局，**路径必须完全一致**。
 
 > 完整成品参考：[player.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/data/kubejs/cc_types/player.json)（17 槽全填）、[wolf.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/data/kubejs/cc_types/animals/wolf.json)（15 槽动物布局）。
