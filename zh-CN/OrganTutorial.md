@@ -1,10 +1,12 @@
 # 器官添加快速实践指南
 
+**简体中文** | [English](../en-US/OrganTutorial.md)
+
 > **声明**：本文档由 AI 基于整合包实际代码分析生成，供快速上手参考。若与游戏内实际行为或最新代码存在出入，请以项目源码为准。
 
 本指南只有一个目标：**让你最快亲手添加一个可用的器官**。不讲 JavaScript 语法，不讲框架原理，照抄照做即可。
 
-我们将从零添加一个**测试器官**（`kubejs:test_organ`）：提供 +2 耐力分数，装进胸腔后**每秒回复少量生命**。麻雀虽小五脏俱全——注册、分数、事件效果、提示、翻译全流程都会走一遍。
+我们将从零添加一个**测试器官**（`kubejs:test_organ`）：提供 +2 耐力，装进胸腔后**每秒回复少量生命**。麻雀虽小五脏俱全——注册、分数、事件效果、提示、翻译全流程都会走一遍。
 
 ## 全流程图
 
@@ -54,7 +56,7 @@ flowchart TD
 
 ## 2. 第一步：注册物品
 
-**操作**：打开 [startup_scripts/item/organ/nature.js](../kubejs/startup_scripts/item/organ/nature.js)，在文件里 `StartupEvents.registry('item', event => {` 的花括号内，仿照其他器官追加：
+**操作**：打开 [startup_scripts/item/organ/nature.js](../../kubejs/startup_scripts/item/organ/nature.js)，在文件里 `StartupEvents.registry('item', event => {` 的花括号内，仿照其他器官追加：
 
 ```js
 event.create('kubejs:test_organ')
@@ -63,7 +65,7 @@ event.create('kubejs:test_organ')
     .tag('kubejs:nature')
 ```
 
-各行的意思（一行一件事，抄的时候按需删改）：
+各行的意思：
 
 - `create('kubejs:test_organ')` —— 物品 ID，必须 `kubejs:` 开头，全小写下划线。**后面所有步骤都要用这个 ID，保持一致**；
 - `.food(...)` —— 想让器官可食用时追加（如 `.food(food => food.hunger(2).saturation(0.5))`）；
@@ -114,15 +116,15 @@ RegistryOrganStrategy(
 | 按主动技能键 | `key_active` |
 | 手持右键 | `item_right_clicked` |
 
-完整事件列表见 [organ_strategy_model.js](../kubejs/server_scripts/model/organ/organ_strategy_model.js) 顶部注释；参考成品器官直接翻同目录下的其他 `.js` 文件。
+完整事件列表见 [organ_strategy_model.js](../../kubejs/server_scripts/model/organ/organ_strategy_model.js) 顶部注释；参考成品器官直接翻同目录下的其他 `.js` 文件。
 
-**分数有哪些可加？** `chestcavity:` 开头的是原版分数（`strength` 力量、`endurance` 耐力、`speed` 速度、`health` 生命、`defense` 防御、`luck` 幸运等）；`kubejs:` 开头的是整合包扩展（`crit_chance` 暴击率、`magic_capacity` 法术容量、`roll_energy` 翻滚能量等）。完整列表见 [organ_item_model.js](../kubejs/server_scripts/model/organ/organ_item_model.js) 顶部。
+**分数有哪些可加？** `chestcavity:` 开头的是原版分数（`strength` 力量、`endurance` 耐力、`speed` 速度、`health` 生命、`defense` 防御、`luck` 幸运等）；`kubejs:` 开头的是整合包扩展（`crit_chance` 暴击率、`magic_capacity` 法术容量、`roll_energy` 翻滚能量等）。完整列表见 [organ_item_model.js](../../kubejs/server_scripts/model/organ/organ_item_model.js) 顶部。
 
 ---
 
 ## 4. 第三步：添加物品提示文字
 
-**操作**：打开 [client_scripts/tooltips/organ/nature.js](../kubejs/client_scripts/tooltips/organ/nature.js)，追加：
+**操作**：打开 [client_scripts/tooltips/organ/nature.js](../../kubejs/client_scripts/tooltips/organ/nature.js)，追加：
 
 ```js
 RegistryOrganTooltip(new MultiStateTooltip('kubejs:test_organ')
@@ -141,7 +143,7 @@ RegistryOrganTooltip(new MultiStateTooltip('kubejs:test_organ')
 
 ## 5. 第四步：添加中文翻译
 
-**操作**：打开 [assets/kubejs/lang/zh_cn.json](../kubejs/assets/kubejs/lang/zh_cn.json)，追加 2 条（注意 JSON 里**每条结尾要有逗号，但最后一项后面不能有逗号**）：
+**操作**：打开 [assets/kubejs/lang/zh_cn.json](../../kubejs/assets/kubejs/lang/zh_cn.json)，追加 2 条（注意 JSON 里**每条结尾要有逗号，但最后一项后面不能有逗号**）：
 
 ```json
 "item.kubejs.test_organ": "测试器官",
