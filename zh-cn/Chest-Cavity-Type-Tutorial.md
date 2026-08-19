@@ -14,7 +14,7 @@
 
 三者关系：`实体ID` --(assignments)--> `cc_types` --(inventoryType 字段)--> `cc_inventory_types`。
 
-**注射器**（`*_injection`）是给**玩家**切换胸腔类型的消耗品：长按使用后调用 `setInventoryType` 把玩家胸腔换成指定类型，见 [injections.js](../../kubejs/startup_scripts/item/injections.js)。
+**注射器**（`*_injection`）是给**玩家**切换胸腔类型的消耗品：长按使用后调用 `setInventoryType` 把玩家胸腔换成指定类型，见 [injections.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/startup_scripts/item/injections.js)。
 
 ## 全流程图
 
@@ -57,8 +57,8 @@ flowchart TD
 | ① | `kubejs/data/kubejs/cc_inventory_types/test_cavity.json` | 新建 | GUI 布局 |
 | ② | `kubejs/data/kubejs/cc_types/animals/test_mob.json` | 新建 | 默认胸腔 + 固定器官 |
 | ③ | `kubejs/data/kubejs/cc_entity_assignments/animals/test_mob.json` | 新建 | 绑定实体 ID |
-| ④ | [startup_scripts/item/injections.js](../../kubejs/startup_scripts/item/injections.js) | 追加一行 | 注册 `test_cavity_injection` |
-| ⑤ | 贴图 ×2 + [zh_cn.json](../../kubejs/assets/kubejs/lang/zh_cn.json) | 新增/追加 | 背景图、注射器贴图、翻译 |
+| ④ | [startup_scripts/item/injections.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/startup_scripts/item/injections.js) | 追加一行 | 注册 `test_cavity_injection` |
+| ⑤ | 贴图 ×2 + [zh_cn.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/assets/kubejs/lang/zh_cn.json) | 新增/追加 | 背景图、注射器贴图、翻译 |
 
 > ①②③ 是数据包 JSON（`/reload` 即可生效）；④ 动了 startup 脚本，**必须完全重启游戏**。
 
@@ -91,13 +91,13 @@ flowchart TD
 
 字段说明：
 
-- `slotDefinitions`：槽位列表，**数组下标即槽位编号**（从 0 开始）。`x`/`y` 是槽位在背景图上的像素坐标（相邻槽位间距 18）；可选 `type` 字段声明特殊槽位（如 [rose.json](../../kubejs/data/kubejs/cc_inventory_types/rose.json) 的 `"type": "rosy_explosion"`、[plant.json](../../kubejs/data/kubejs/cc_inventory_types/plant.json) 的 `fertile_slot`/`harvest_slot`）——新类型一般不需要；
+- `slotDefinitions`：槽位列表，**数组下标即槽位编号**（从 0 开始）。`x`/`y` 是槽位在背景图上的像素坐标（相邻槽位间距 18）；可选 `type` 字段声明特殊槽位（如 [rose.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/data/kubejs/cc_inventory_types/rose.json) 的 `"type": "rosy_explosion"`、[plant.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/data/kubejs/cc_inventory_types/plant.json) 的 `fertile_slot`/`harvest_slot`）——新类型一般不需要；
 - `backgroundTexture`：背景图路径。**测试阶段可直接复用现有背景**（如上例借用了 `small_terra.png`），正式上线再换成自己的图；
 - `backgroundSize`：背景图尺寸（px）；
 - `playerInventoryPosition`：玩家背包在背景上的偏移；
-- `titlePosition` / `inventoryLabelPosition`：标题与"物品栏"文字位置，`"hide": true` 表示不显示（参考 [small_terra.json](../../kubejs/data/kubejs/cc_inventory_types/small_terra.json)）。
+- `titlePosition` / `inventoryLabelPosition`：标题与"物品栏"文字位置，`"hide": true` 表示不显示（参考 [small_terra.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/data/kubejs/cc_inventory_types/small_terra.json)）。
 
-现成的布局参考都在 [cc_inventory_types/](../../kubejs/data/kubejs/cc_inventory_types/) 目录下（33 个现成类型：`player_17/21/25/27`、`small/medium_*`、`relics`、`ender`、`gula` 等），照抄一个改成自己想要的槽位数即可。
+现成的布局参考都在 [cc_inventory_types/](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/data/kubejs/cc_inventory_types/) 目录下（33 个现成类型：`player_17/21/25/27`、`small/medium_*`、`relics`、`ender`、`gula` 等），照抄一个改成自己想要的槽位数即可。
 
 ---
 
@@ -121,11 +121,11 @@ flowchart TD
 
 字段说明：
 
-- `defaultChestCavity`：**生物生成时自带的固定器官**。`item` 是器官物品 ID，`position` 是槽位编号（对应第一步 `slotDefinitions` 的数组下标，**不必填满**——[ignis.json](../../kubejs/data/kubejs/cc_types/relics/ignis.json) 只填了 1 个器官）；
+- `defaultChestCavity`：**生物生成时自带的固定器官**。`item` 是器官物品 ID，`position` 是槽位编号（对应第一步 `slotDefinitions` 的数组下标，**不必填满**——[ignis.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/data/kubejs/cc_types/relics/ignis.json) 只填了 1 个器官）；
 - `baseOrganScores`：基础器官分数加成，一般保持 `[]`；
 - `inventoryType`：指向第一步定义的布局，**路径必须完全一致**。
 
-> 完整成品参考：[player.json](../../kubejs/data/kubejs/cc_types/player.json)（17 槽全填）、[wolf.json](../../kubejs/data/kubejs/cc_types/animals/wolf.json)（15 槽动物布局）。
+> 完整成品参考：[player.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/data/kubejs/cc_types/player.json)（17 槽全填）、[wolf.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/data/kubejs/cc_types/animals/wolf.json)（15 槽动物布局）。
 > 子文件夹（animals/undead/nether/ender/golem/relics/biomancy）只是**分类管理**，对功能无影响。
 
 ---
@@ -151,7 +151,7 @@ flowchart TD
 
 ## 5. 第四步：注册注射器
 
-**操作**：打开 [startup_scripts/item/injections.js](../../kubejs/startup_scripts/item/injections.js)，在现有注册列表里**追加一行**：
+**操作**：打开 [startup_scripts/item/injections.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/startup_scripts/item/injections.js)，在现有注册列表里**追加一行**：
 
 ```js
 RegistryChestCavityInjection('test_cavity', 'kubejs:cc_inventory_types/test_cavity')
@@ -172,7 +172,7 @@ RegistryChestCavityInjection('test_cavity', 'kubejs:cc_inventory_types/test_cavi
 | `kubejs/assets/kubejs/textures/gui/chest_cavity/test_cavity.png` | 胸腔 GUI 背景图（尺寸与 `backgroundSize` 一致） |
 | `kubejs/assets/kubejs/textures/item/injections/test_cavity_injection.png` | 注射器物品贴图（16×16） |
 
-**翻译**：[zh_cn.json](../../kubejs/assets/kubejs/lang/zh_cn.json) 追加：
+**翻译**：[zh_cn.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/assets/kubejs/lang/zh_cn.json) 追加：
 
 ```json
 "item.kubejs.test_cavity_injection": "§6测试胸腔注射器§r",
@@ -182,7 +182,7 @@ RegistryChestCavityInjection('test_cavity', 'kubejs:cc_inventory_types/test_cavi
 
 > 注射器的提示文字与器官不同，不走 `MultiStateTooltip`，直接用 `tooltips.kubejs.<物品名>.<default/shift>.<行号>` 键即可（参考现有注射器的写法）。
 
-**配方（可选）**：在 [recipes/biomancy/bio_forging.js](../../kubejs/server_scripts/recipes/biomancy/bio_forging.js) 里仿照现有注射器配方追加，例如：
+**配方（可选）**：在 [recipes/biomancy/bio_forging.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/recipes/biomancy/bio_forging.js) 里仿照现有注射器配方追加，例如：
 
 ```js
 event.recipes.biomancy.bio_forging([Item.of('kubejs:player_27_injection'), Item.of('minecraft:diamond', 4)], Item.of('kubejs:test_cavity_injection', 1), 'biomancy:organ', 100).id('kubejs:test_cavity_injection')

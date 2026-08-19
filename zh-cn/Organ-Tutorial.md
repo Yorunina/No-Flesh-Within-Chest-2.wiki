@@ -54,7 +54,7 @@ flowchart TD
 
 ## 2. 第一步：注册物品
 
-**操作**：打开 [startup_scripts/item/organ/nature.js](../../kubejs/startup_scripts/item/organ/nature.js)，在文件里 `StartupEvents.registry('item', event => {` 的花括号内，仿照其他器官追加：
+**操作**：打开 [startup_scripts/item/organ/nature.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/startup_scripts/item/organ/nature.js)，在文件里 `StartupEvents.registry('item', event => {` 的花括号内，仿照其他器官追加：
 
 ```js
 event.create('kubejs:test_organ')
@@ -114,15 +114,15 @@ RegistryOrganStrategy(
 | 按主动技能键 | `key_active` |
 | 手持右键 | `item_right_clicked` |
 
-完整事件列表见 [organ_strategy_model.js](../../kubejs/server_scripts/model/organ/organ_strategy_model.js) 顶部注释；参考成品器官直接翻同目录下的其他 `.js` 文件。
+完整事件列表见 [organ_strategy_model.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/model/organ/organ_strategy_model.js) 顶部注释；参考成品器官直接翻同目录下的其他 `.js` 文件。
 
-**分数有哪些可加？** `chestcavity:` 开头的是原版分数（`strength` 力量、`endurance` 耐力、`speed` 速度、`health` 生命、`defense` 防御、`luck` 幸运等）；`kubejs:` 开头的是整合包扩展（`crit_chance` 暴击率、`magic_capacity` 法术容量、`roll_energy` 翻滚能量等）。完整列表见 [organ_item_model.js](../../kubejs/server_scripts/model/organ/organ_item_model.js) 顶部。
+**分数有哪些可加？** `chestcavity:` 开头的是原版分数（`strength` 力量、`endurance` 耐力、`speed` 速度、`health` 生命、`defense` 防御、`luck` 幸运等）；`kubejs:` 开头的是整合包扩展（`crit_chance` 暴击率、`magic_capacity` 法术容量、`roll_energy` 翻滚能量等）。完整列表见 [organ_item_model.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/model/organ/organ_item_model.js) 顶部。
 
 ---
 
 ## 4. 第三步：添加物品提示文字
 
-**操作**：打开 [client_scripts/tooltips/organ/nature.js](../../kubejs/client_scripts/tooltips/organ/nature.js)，追加：
+**操作**：打开 [client_scripts/tooltips/organ/nature.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/client_scripts/tooltips/organ/nature.js)，追加：
 
 ```js
 RegistryOrganTooltip(new MultiStateTooltip('kubejs:test_organ')
@@ -141,7 +141,7 @@ RegistryOrganTooltip(new MultiStateTooltip('kubejs:test_organ')
 
 ## 5. 第四步：添加中文翻译
 
-**操作**：打开 [assets/kubejs/lang/zh_cn.json](../../kubejs/assets/kubejs/lang/zh_cn.json)，追加 2 条（注意 JSON 里**每条结尾要有逗号，但最后一项后面不能有逗号**）：
+**操作**：打开 [assets/kubejs/lang/zh_cn.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/assets/kubejs/lang/zh_cn.json)，追加 2 条（注意 JSON 里**每条结尾要有逗号，但最后一项后面不能有逗号**）：
 
 ```json
 "item.kubejs.test_organ": "测试器官",

@@ -9,8 +9,8 @@
 ## 词条系统三分钟入门
 
 - **存储**：词条写在生物的 `persistentData.champion` 标签里，格式 `{ 词条id: 等级 }`（例如 `{"health_boost": 3}`）。有词条的生物会发光（`setGlowing(true)`）。
-- **赋予**：任何脚本都可以直接往生物身上写 `champion` 标签来赋予词条。现有内容里主要是**熏香类饰品**（[incense](../../kubejs/server_scripts/domain/item/curios/incense/)）在佩戴时给新生成的遗物 Boss 写入指定词条。
-  > [spawn_control.js](../../kubejs/server_scripts/domain/entity/champion/spawn_control.js) 里的 `ApplyChampionEntityEffect(entity)` 权重随机池**目前仍是测试内容，尚未接入游戏**——正常游戏里不会随机分配词条，不用往里注册。
+- **赋予**：任何脚本都可以直接往生物身上写 `champion` 标签来赋予词条。现有内容里主要是**熏香类饰品**（[incense](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/domain/item/curios/incense/)）在佩戴时给新生成的遗物 Boss 写入指定词条。
+  > [spawn_control.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/domain/entity/champion/spawn_control.js) 里的 `ApplyChampionEntityEffect(entity)` 权重随机池**目前仍是测试内容，尚未接入游戏**——正常游戏里不会随机分配词条，不用往里注册。
 - **触发**：框架在对应事件里执行策略函数。可绑定 5 种事件：`entity_spawned`（生成时一次性）/ `entity_tick`（每tick）/ `entity_be_hurt`（受击时）/ `entity_death`（死亡时）/ `entity_kill`（击杀时）。
 
 ## 全流程图
@@ -47,8 +47,8 @@ flowchart TD
 | 步骤 | 文件 | 做什么 |
 |---|---|---|
 | ① | `kubejs/server_scripts/domain/entity/champion/test_affix.js` | 新建文件（效果 + 登记） |
-| ② | [zh_cn.json](../../kubejs/assets/kubejs/lang/zh_cn.json) + [jade/champion.js](../../kubejs/client_scripts/domain/jade/champion.js) | 词条名翻译 + Jade 显示颜色（颜色可选） |
-| 调试 | [debug.js](../../kubejs/server_scripts/debug.js) | 追加木棍右键生成钩子（第4节，验证用） |
+| ② | [zh_cn.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/assets/kubejs/lang/zh_cn.json) + [jade/champion.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/client_scripts/domain/jade/champion.js) | 词条名翻译 + Jade 显示颜色（颜色可选） |
+| 调试 | [debug.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/debug.js) | 追加木棍右键生成钩子（第4节，验证用） |
 
 > 词条**不需要注册物品**，它只是生物身上的数据标签 + 一段策略代码。
 
@@ -89,14 +89,14 @@ RegistryChampionStrategy(
 1. 第一行 `// priority: 500` **不能省**——内容脚本统一 500；
 2. 策略函数固定 4 个参数：`(customData, event, championKey, championLevel)`。`championLevel` 是词条等级，效果数值**务必随等级缩放**；
 3. `new ChampionStrategyModel('test_affix')` 里的 id 就是写进 `champion` 标签的键，**必须与赋予词条时（第4节、或将来的熏香等内容）写入的键完全一致**；
-4. 用到 `UUID`、`$AttributeModifier`、`$Operation` 等原生类时，先查 [server_scripts/import.js](../../kubejs/server_scripts/import.js) 是否已导入；
+4. 用到 `UUID`、`$AttributeModifier`、`$Operation` 等原生类时，先查 [server_scripts/import.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/import.js) 是否已导入；
 5. `entity_spawned` 事件的 `customData.player` 是 128 格内最近的玩家（可能为 null，用前判空）。
 
 ---
 
 ## 3. 第二步：添加翻译与 Jade 颜色
 
-**翻译**：打开 [zh_cn.json](../../kubejs/assets/kubejs/lang/zh_cn.json)，在 `champion.affix.*` 区域追加：
+**翻译**：打开 [zh_cn.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/assets/kubejs/lang/zh_cn.json)，在 `champion.affix.*` 区域追加：
 
 ```json
 "champion.affix.test_affix.name": "疾行者 %s",
@@ -105,7 +105,7 @@ RegistryChampionStrategy(
 - `%s` 会被替换为罗马数字等级（I、II、III……）；
 - 键名格式固定：`champion.affix.<词条id>.name`。
 
-**Jade 颜色（可选）**：Jade 顶栏会用颜色区分词条。打开 [client_scripts/domain/jade/champion.js](../../kubejs/client_scripts/domain/jade/champion.js)，在 `ChampionColorConfig` 里追加：
+**Jade 颜色（可选）**：Jade 顶栏会用颜色区分词条。打开 [client_scripts/domain/jade/champion.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/client_scripts/domain/jade/champion.js)，在 `ChampionColorConfig` 里追加：
 
 ```js
 'test_affix': '#00e4a0',
@@ -117,7 +117,7 @@ RegistryChampionStrategy(
 
 ## 4. 调试准备：木棍生成词条生物
 
-整合包自带调试脚本 [debug.js](../../kubejs/server_scripts/debug.js)——木棍右键监听已就位，往里追加一段生成逻辑即可。
+整合包自带调试脚本 [debug.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/debug.js)——木棍右键监听已就位，往里追加一段生成逻辑即可。
 
 **操作**：在 debug.js 文件末尾追加：
 
@@ -171,7 +171,7 @@ console.log(`[测试词条调试] 触发了！等级=${championLevel}`)
 | 有词条但没效果 | 事件名拼写错误（区分 `entity_be_hurt` 不是 `entity_hurt`）；或策略函数里属性为 null 没生效——先加 `console.log` 确认触发 |
 | 木棍右键没反应 | `/reload` 没执行；或追加的代码在客户端分支外漏了 `isClientSide` 判断导致逻辑仅在客户端执行 |
 | Jade 不显示名字 | 翻译键与词条 id 不一致（`champion.affix.<id>.name`） |
-| `entity_tick` 卡顿 | tick 策略内部务必用 `entity.age % 20 != 0` 之类的方式降频，参考 [stun_aura.js](../../kubejs/server_scripts/domain/entity/champion/stun_aura.js) |
+| `entity_tick` 卡顿 | tick 策略内部务必用 `entity.age % 20 != 0` 之类的方式降频，参考 [stun_aura.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/domain/entity/champion/stun_aura.js) |
 | 想看报错详情 | `logs/latest.log` 搜 `Error`，KubeJS 会标明文件和行号 |
 
 ---
@@ -189,16 +189,16 @@ console.log(`[测试词条调试] 触发了！等级=${championLevel}`)
 
 ## 8. 附录：事件与现有词条速查
 
-**可绑定事件**（定义见 [champion_strategy_model.js](../../kubejs/server_scripts/model/champion/champion_strategy_model.js)）：
+**可绑定事件**（定义见 [champion_strategy_model.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/model/champion/champion_strategy_model.js)）：
 
 | 事件名 | 触发时机 | 参考 |
 |---|---|---|
-| `entity_spawned` | 生物首次生成（一次性，适合永久属性加成） | [health_boost.js](../../kubejs/server_scripts/domain/entity/champion/health_boost.js) |
-| `entity_tick` | 每tick（**必须降频**） | [damage_aura.js](../../kubejs/server_scripts/domain/entity/champion/damage_aura.js) |
-| `entity_be_hurt` | 受击时（可改伤害） | [high_damage_suppression.js](../../kubejs/server_scripts/domain/entity/champion/high_damage_suppression.js) |
-| `entity_death` | 死亡时 | [split_on_death.js](../../kubejs/server_scripts/domain/entity/champion/split_on_death.js) |
+| `entity_spawned` | 生物首次生成（一次性，适合永久属性加成） | [health_boost.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/domain/entity/champion/health_boost.js) |
+| `entity_tick` | 每tick（**必须降频**） | [damage_aura.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/domain/entity/champion/damage_aura.js) |
+| `entity_be_hurt` | 受击时（可改伤害） | [high_damage_suppression.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/domain/entity/champion/high_damage_suppression.js) |
+| `entity_death` | 死亡时 | [split_on_death.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/domain/entity/champion/split_on_death.js) |
 | `entity_kill` | 该精英怪击杀目标时 | — |
 
 **现有词条**：`damage_aura`（群体增伤）、`heal_aura`（群体恢复）、`speed_aura`（群体加速）、`health_boost`（强健）、`split_on_death`（死亡分裂）、`chaos_protection`（混乱防护）、`high_freq_protection` / `low_freq_protection`（高频/低频限伤）、`high_damage_suppression` / `low_damage_restriction`（高伤抑制/低伤限制）、`purity_protection`（纯洁防护）、`pull` / `repel`（牵引/排斥）、`stun_aura`（眩晕）。
 
-> 现有词条主要通过熏香饰品等专属内容赋予（如 [ancient_incense.js](../../kubejs/server_scripts/domain/item/curios/incense/ancient_incense.js) 给遗物 Boss 写入限伤词条）。给正式内容赋予词条时，仿照熏香的写法在合适的时机写 `persistentData.champion` 标签即可。
+> 现有词条主要通过熏香饰品等专属内容赋予（如 [ancient_incense.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/domain/item/curios/incense/ancient_incense.js) 给遗物 Boss 写入限伤词条）。给正式内容赋予词条时，仿照熏香的写法在合适的时机写 `persistentData.champion` 标签即可。
