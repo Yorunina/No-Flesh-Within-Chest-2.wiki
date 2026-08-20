@@ -1,10 +1,8 @@
 # Tetra 工具添加快速实践指南
 
-> **声明**：本文档由 AI 基于整合包实际代码分析生成，供快速上手参考。若与游戏内实际行为或最新代码存在出入，请以项目源码为准。
+目标：**为 Tetra 模组工具添加自定义模块（武器头/刃/柄）+ 打磨链 + 特效**。以现有的**饕餮镰刃（gula_scythe，双头武器头）**为主线走完全流程。
 
-本指南目标：**让你最快亲手为一个 Tetra 模组工具添加自定义模块（武器头/刃/柄）+ 打磨链 + 特效**。以整合包现有的**饕餮镰刃（gula_scythe，双头武器头）**为主线走完全流程。
-
-**前置依赖 mod**（教程内容依赖以下 mod，缺一不可）：
+**前置依赖 mod**：
 
 | mod | 提供的能力 |
 |---|---|
@@ -20,9 +18,9 @@ Tetra 工具 = **基础物品（剑/双头工具/单头工具/弓…）+ 可替�
 2. **图纸（schematic）** `data/tetra/schematics/<工具类型>/<模块名>/<模块名>.json` — 定义"工作台里怎么造"：消耗几个材料、产出哪个模块；
 3. **打磨（hone + improvement）** — 图纸的升级版：给已装的模块附加等级化增益（I→IV 逐级解锁）；
 4. **效果脚本（effect）** `server_scripts/domain/item/tetra/effect/*.js` — 数据只写数值，**行为在脚本里实现**：监听原生事件 → 读效果等级 → 执行逻辑；
-5. **贴图 + 翻译** — 贴图放 `assets/tetra/textures/item/module/...`（**tetra 命名空间**，不是 kubejs！），翻译键以 `tetra/` 开头。
+5. **贴图 + 翻译** — 贴图放 `assets/tetra/textures/item/module/...`（**tetra 命名空间**，不是 kubejs），翻译键以 `tetra/` 开头。
 
-**核心契约**：效果键（如 `kubejs:devour_blood`）是数据与脚本之间的唯一约定——数据 JSON 里写等级/效率，脚本用 `getEffectLevel(stack, 'kubejs:devour_blood')` 读出来。
+**核心契约**：效果键（如 `kubejs:devour_blood`）是数据与脚本间的唯一约定——数据 JSON 里写等级/效率，脚本用 `getEffectLevel(stack, 'kubejs:devour_blood')` 读取。
 
 ```mermaid
 flowchart TD
@@ -63,7 +61,7 @@ flowchart TD
 | ④ | `kubejs/server_scripts/domain/item/tetra/effect/test_scythe.js` | 新建：效果脚本 |
 | ⑤⑥ | `kubejs/assets/tetra/textures/...` + `zh_cn.json` | 贴图 + 翻译 |
 
-> **命名空间警告**：Tetra 的数据与贴图全部放在 **tetra 命名空间**（`data/tetra/...`、`assets/tetra/...`），与器官系统的 `kubejs:` 命名空间完全不同。放错命名空间 = 加载不到。
+> **命名空间警告**：Tetra 的数据与贴图全部放在 **tetra 命名空间**（`data/tetra/...`、`assets/tetra/...`），与器官系统的 `kubejs:` 完全不同。放错命名空间即加载不到。
 
 ---
 
@@ -116,12 +114,12 @@ flowchart TD
 **关键字段**：
 
 - `type`：主模块用 `tetra:multi_major_module`（多槽位大件）；
-- `slots` / `slotSuffixes`：本模块占用的槽位及贴图后缀。双头武器 = `double/head_left + right`；具体合法槽位参考 Tetra 自带模块（sword 用 `sword/blade`，弓用 `bow/stave`…）；
-- `variants`：按**材料类别**分组定义属性。`materials` 填材料前缀（`tetra:metal/` = 所有金属类材料，材料本身定义在 `data/tetra/materials/`）；不同材料类别可有不同属性（gula_scythe 的骨质变体吸收效率更高就是这么做的）；
+- `slots` / `slotSuffixes`：模块占用的槽位及贴图后缀。双头武器 = `double/head_left + right`；合法槽位参考 Tetra 自带模块（sword 用 `sword/blade`，弓用 `bow/stave`…）；
+- `variants`：按**材料类别**分组定义属性。`materials` 填材料前缀（`tetra:metal/` = 所有金属类材料，材料定义在 `data/tetra/materials/`）；不同材料类别可有不同属性（gula_scythe 的骨质变体吸收效率更高即由此实现）；
 - `extract`：随材料品质浮动的部分——
-  - `primaryEffects` / `tertiaryEffects`：`"效果键": [等级, 效率]`。材料**硬度**等属性会放大 primary 项；**等级/效率的含义由你的效果脚本决定**（gula_scythe 里等级→触发概率、效率→恢复数值）；
+  - `primaryEffects` / `tertiaryEffects`：`"效果键": [等级, 效率]`。材料**硬度**等属性会放大 primary 项；**等级/效率的含义由效果脚本决定**（gula_scythe 里等级→触发概率、效率→恢复数值）；
   - `glyph`：图纸/模块在 GUI 里的小图标（见第五步）；
-  - `availableTextures`：本模块支持的材料纹理名（与贴图文件名对应）；
+  - `availableTextures`：模块支持的材料纹理名（与贴图文件名对应）；
   - `models[].location`：**贴图目录的映射**，Tetra 运行时把该目录下的贴图拼合成物品模型。
 
 ---
@@ -156,7 +154,7 @@ flowchart TD
 
 - `materialSlotCount`：需要放几格材料（双头武器两边各一件 → `countFactor: 2`，实际消耗 2 份）；
 - `rarity`：`temporary`（图纸阅后即焚类）/ `hone`（打磨）等；
-- 不写 `requirement` 字段 = 图纸**默认对所有玩家可见**。整合包内 gula_scythe 等模块用 `requirement` 做了进阶的解锁控制（阶段/预锻件），新武器默认不需要。
+- 不写 `requirement` 字段 = 图纸**默认对所有玩家可见**。整合包内 gula_scythe 等模块用 `requirement` 做了进阶解锁控制（阶段/预锻件），新武器默认不需要。
 
 ---
 
@@ -207,7 +205,7 @@ flowchart TD
 }
 ```
 
-**逐级解锁机制**：`tetra:not improvement` 保证"没有该增益时才显示本级图纸"——装上 I 级后 I 消失、II 出现。2 级图纸的 `improvement` 要求改成 `scythe/test_effect` 等于 1（即 `"requirements"` 里 not 项换成 `{"type":"tetra:improvement","improvement":"scythe/test_effect","level":1}` 的判断，参照 hone_devour_blood_2）。
+**逐级解锁机制**：`tetra:not improvement` 保证"没有该增益时才显示本级图纸"——装上 I 级后 I 消失、II 出现。2 级图纸的 `improvement` 要求改为 `scythe/test_effect` 等于 1（即 `"requirements"` 里 not 项换成 `{"type":"tetra:improvement","improvement":"scythe/test_effect","level":1}` 判断，参照 hone_devour_blood_2）。
 
 ---
 
@@ -234,7 +232,7 @@ NativeEvents.onEvent($LivingHurtEvent, /** @param {Internal.LivingHurtEvent} eve
 })
 ```
 
-**固定开场四件套**：取来源实体 → 判玩家/蓄力 → 判模块物品 → 读等级/效率。之后才是你的逻辑。
+**固定开场四件套**：取来源实体 → 判玩家/蓄力 → 判模块物品 → 读等级/效率，之后才是业务逻辑。
 
 **按效果类型选事件入口**（附录 11.2 有完整表）：
 
@@ -249,8 +247,8 @@ NativeEvents.onEvent($LivingHurtEvent, /** @param {Internal.LivingHurtEvent} eve
 
 ## 6. 第五步：贴图与图标
 
-- **模块贴图**：放 `kubejs/assets/tetra/textures/item/module/double/head/test_scythe/`，命名 = `<availableTextures 条目>_<slotSuffixes 条目>.png`（如 `metal_left.png`、`metal_right.png`）。目录与模块 JSON 的 `models[].location` 一一对应（去掉 `tetra:item/` 前缀）。gula_scythe 的[贴图目录](https://github.com/Yorunina/No-Flesh-Within-Chest-2/tree/main/kubejs/assets/tetra/textures/item/module/double/head/gula_scythe)就是 4 张 png（metal/crude × left/right）；
-- **图标（glyph）**：`assets/tetra/textures/gui/custom_glyph.png` 是一条 16px 格子的图标横条，`textureX` = 第几格 ×16（64 = 第 5 格）。新增图标直接在横条图右侧续画，然后递增 `textureX`。
+- **模块贴图**：放 `kubejs/assets/tetra/textures/item/module/double/head/test_scythe/`，命名 = `<availableTextures 条目>_<slotSuffixes 条目>.png`（如 `metal_left.png`、`metal_right.png`）。目录与模块 JSON 的 `models[].location` 一一对应（去掉 `tetra:item/` 前缀）。gula_scythe 的[贴图目录](https://github.com/Yorunina/No-Flesh-Within-Chest-2/tree/main/kubejs/assets/tetra/textures/item/module/double/head/gula_scythe)即 4 张 png（metal/crude × left/right）；
+- **图标（glyph）**：`assets/tetra/textures/gui/custom_glyph.png` 是一条 16px 格子的图标横条，`textureX` = 第几格 ×16（64 = 第 5 格）。新增图标在横条图右侧续画，然后递增 `textureX`。
 
 ---
 
@@ -295,7 +293,7 @@ NativeEvents.onEvent($LivingHurtEvent, /** @param {Internal.LivingHurtEvent} eve
 | 症状 | 原因与解法 |
 |---|---|
 | 图纸不出现 | 图纸 JSON 路径/目录结构与工具类型不符（`schematics/<工具类型>/<模块名>/<模块名>.json`）；JSON 语法错误（看日志）；data 改动未 `/reload` |
-| 图纸出现但装不上 | 模块 `slots` 与工具类型不匹配（double/sword/bow 槽位各不相同）；材料类别没覆盖你放入的材料 |
+| 图纸出现但装不上 | 模块 `slots` 与工具类型不匹配（double/sword/bow 槽位各不相同）；材料类别未覆盖放入的材料 |
 | 模块装上没效果 | 效果键不一致（数据里 `kubejs:xxx` 与脚本 `getEffectLevel` 参数逐字比对）；没蓄力满；`getEffectLevel/getEffectEfficiency` 有一个 ≤0 被拦截 |
 | 效果数值不对 | primary/tertiary effects 数组语义记反——`[等级, 效率]`，两处会**相加**再叠加材料属性放大 |
 | 贴图紫黑/错位 | 贴图没放 `assets/tetra/` 命名空间；文件名与 `availableTextures × slotSuffixes` 不匹配；`models[].location` 与贴图目录不一致 |

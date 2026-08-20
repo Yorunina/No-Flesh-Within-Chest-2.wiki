@@ -1,15 +1,13 @@
 # 饰品添加快速实践指南
 
-> **声明**：本文档由 AI 基于整合包实际代码分析生成，供快速上手参考。若与游戏内实际行为或最新代码存在出入，请以项目源码为准。
+目标：**从零添加一个可用的饰品**——注册物品、挂进饰品槽位、绑定策略效果、添加提示与翻译；末尾补充**如何新建饰品槽位**。
 
-本指南目标：**从零添加一个可用的饰品**——注册物品、挂进饰品槽位、绑定策略效果、添加提示与翻译；最后补充**如何新建一个全新的饰品槽位**。
-
-我们将添加一个**测试饰品**（`kubejs:lucky_charm`，幸运护符）：放入饰品槽后，玩家击杀怪物时回复 1 点生命。
+示例：添加**测试饰品**（`kubejs:lucky_charm`，幸运护符）——放入饰品槽后，玩家击杀怪物时回复 1 点生命。
 
 ## 概念速览
 
 - **饰品 = 物品 + 槽位 + 策略**。物品通过 `curios:xxx` 标签决定能放进哪个槽位；策略决定它做什么；
-- **策略注册**：`RegistryCuriosStrategy(new CuriosStrategyModel('物品ID').addStrategy(事件, 函数))`，函数签名固定 `(customData, event, curiosItem)`——第三个参数就是饰品自身的物品堆，可读写 NBT 实现"成长型"饰品；
+- **策略注册**：`RegistryCuriosStrategy(new CuriosStrategyModel('物品ID').addStrategy(事件, 函数))`，函数签名固定 `(customData, event, curiosItem)`——第三个参数是饰品自身的物品堆，可读写 NBT 实现"成长型"饰品；
 - **可用事件**（见 [curios_strategy_model.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/model/curios/curios_strategy_model.js)）：`entity_spawned`（生物生成时）/ `entity_death`（死亡时）/ `entity_kill`（击杀时）/ `chest_loot`（开箱战利品）/ `new_day`（新的一天）；
 - 策略的遍历主体是**佩戴该饰品的玩家**：框架扫描玩家饰品栏里所有已注册物品并触发对应策略。
 
@@ -55,7 +53,7 @@ flowchart TD
 | ④ | [assets/kubejs/lang/zh_cn.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/assets/kubejs/lang/zh_cn.json) | 追加翻译 |
 | 贴图 | `kubejs/assets/kubejs/textures/item/curios/lucky_charm.png` | 16×16 图片（可选） |
 
-> 示例把饰品挂进现有的**誓言（oath）槽位**；想做其他系列（熏香/奇迹）放对应目录即可。新建槽位见第 7 节。
+> 示例把饰品挂进现有的**誓言（oath）槽位**；其他系列（熏香/奇迹）放对应目录即可。新建槽位见第 7 节。
 
 ---
 
@@ -74,18 +72,18 @@ event.create('kubejs:lucky_charm', 'basic')
     .tag('curios:oath')
 ```
 
-各行的意思：
+各字段说明：
 
-- `create('kubejs:lucky_charm', 'basic')` —— 物品 ID 必须以 `kubejs:` 开头，后面所有步骤都要用它；
-- `attachCapability(...)` —— 挂载 Curios 能力，饰品**必须**有这段，照抄即可；
-- `tag('curios:oath')` —— **决定能放进哪个槽位**（oath = 誓言槽）。换成 `curios:incense` / `curios:miracle` / `curios:memory` 就挂到对应槽；
-- `maxStackSize(1)` —— 饰品固定 1。
+- `create('kubejs:lucky_charm', 'basic')` —— 物品 ID 须以 `kubejs:` 开头，后续所有步骤统一使用；
+- `attachCapability(...)` —— 挂载 Curios 能力，饰品**必须**有此段；
+- `tag('curios:oath')` —— **决定能放进哪个槽位**（oath = 誓言槽）。换成 `curios:incense` / `curios:miracle` / `curios:memory` 即挂到对应槽；
+- `maxStackSize(1)` —— 饰品固定为 1。
 
 ---
 
 ## 3. 第二步：创建策略效果文件
 
-**操作**：新建文件 `kubejs/server_scripts/domain/item/curios/oath/lucky_charm.js`，写入以下**完整内容**：
+**操作**：新建 `kubejs/server_scripts/domain/item/curios/oath/lucky_charm.js`，写入完整内容：
 
 ```js
 // priority: 500
@@ -109,12 +107,12 @@ RegistryCuriosStrategy(
 
 **必须遵守的几条**：
 
-1. 第一行 `// priority: 500` **不能省**；
+1. 首行 `// priority: 500` **不能省**；
 2. 策略函数固定 3 个参数：`(customData, event, curiosItem)`。`event.entity` 是事件主体（如被杀的生物），`event.source.actual` 是凶手（通常是佩戴者）；`curiosItem` 是饰品堆本身；
-3. `CuriosStrategyModel('kubejs:lucky_charm')` 里的 ID 必须与第一步完全一致；
-4. 换事件名就能换触发时机：
+3. `CuriosStrategyModel('kubejs:lucky_charm')` 的 ID 须与第一步一致；
+4. 更换事件名即可改变触发时机：
 
-| 想让饰品…… | 事件名填…… | 参考 |
+| 需求 | 事件名 | 参考 |
 |---|---|---|
 | 影响新生成的怪（强化怪物/写词条） | `entity_spawned` | [growing_oath.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/domain/item/curios/oath/growing_oath.js) |
 | 玩家击杀时 | `entity_kill` | [eternal_miracle.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/domain/item/curios/miracle/eternal_miracle.js) |
@@ -123,7 +121,7 @@ RegistryCuriosStrategy(
 | 开箱拾取战利品时 | `chest_loot` | [eternal_incense.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/domain/item/curios/incense/eternal_incense.js) |
 | 每天一次（成长计数） | `new_day` | [growing_oath.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/domain/item/curios/oath/growing_oath.js) |
 
-**成长型饰品写法**：用 `curiosItem` 的 NBT 存数据，`entity_kill` 里累加、`new_day` 里自增：
+**成长型饰品**：用 `curiosItem` 的 NBT 存数据，`entity_kill` 里累加、`new_day` 里自增：
 
 ```js
 const nbt = curiosItem.getOrCreateTag()
@@ -133,7 +131,7 @@ curiosItem.setNbt(nbt)
 
 参考 [eternal_miracle.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/domain/item/curios/miracle/eternal_miracle.js)（击杀冰冻生物积攒 `value`）。
 
-> 注意：`entity_spawned` 事件只有当**佩戴者玩家在 128 格内**时才会为新生成生物触发（框架限制，见 [entity_spawn.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/domain/event/type/entity_spawn.js)）。
+> `entity_spawned` 事件仅在**佩戴者玩家 128 格内**时才为新生成生物触发（框架限制，见 [entity_spawn.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/domain/event/type/entity_spawn.js)）。
 
 ---
 
@@ -149,7 +147,7 @@ ApplyMultiStateTooltip(new MultiStateTooltip('kubejs:lucky_charm')
 )
 ```
 
-> 饰品提示用 `ApplyMultiStateTooltip`（器官用 `RegistryOrganTooltip`，两者来自同一套 [MultiStateTooltip](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/client_scripts/model/multi_state_tooltip_model.js) 框架）。同系列饰品共享的"按住 Shift/Ctrl 查看说明"文案可用 `setShiftDescription(...)` 等方法设置，参考 [growing_oath.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/client_scripts/tooltips/curios/oath/growing_oath.js)。
+> 饰品提示用 `ApplyMultiStateTooltip`（器官用 `RegistryOrganTooltip`，两者来自同一套 [MultiStateTooltip](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/client_scripts/model/multi_state_tooltip_model.js) 框架）。同系列饰品共享的"按住 Shift/Ctrl 查看说明"文案用 `setShiftDescription(...)` 等方法设置，参考 [growing_oath.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/client_scripts/tooltips/curios/oath/growing_oath.js)。
 
 **翻译**：[zh_cn.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/assets/kubejs/lang/zh_cn.json) 追加：
 
@@ -163,19 +161,19 @@ ApplyMultiStateTooltip(new MultiStateTooltip('kubejs:lucky_charm')
 
 ## 5. 进游戏验证
 
-1. **保存全部文件 → 完全重启游戏**（第一步动了 startup_scripts）；
-2. 进存档，输入命令：
+1. **保存全部文件 → 完全重启游戏**（第一步涉及 startup_scripts）；
+2. 进存档输入：
    ```
    /give @s kubejs:lucky_charm
    ```
-3. 把饰品放进**誓言**饰品槽（`tag('curios:oath')` 决定）；
-4. **测效果**：打一只怪 → 每次击杀应回复 1 点生命（先让自己受点伤便于观察）；
-5. **测显示**：鼠标悬停看简介，按住 Shift 看详情。
+3. 把饰品放进**誓言**饰品槽（由 `tag('curios:oath')` 决定）；
+4. **测效果**：打一只怪 → 每次击杀回复 1 点生命（先受伤便于观察）；
+5. **测显示**：悬停查看简介，按住 Shift 查看详情。
 
-调试时可临时在策略函数开头加一行打印，`/kubejs reload server_script` 后看 `logs/latest.log`：
+调试时可临时在策略函数开头插入打印，`/kubejs reload server_script` 后查看 `logs/latest.log`：
 
 ```js
-console.log(`[幸运护符调试] 触发了！凶手=${killer.username ?? killer.type}`)
+console.log(`[幸运护符调试] 触发，凶手=${killer.username ?? killer.type}`)
 ```
 
 ---
@@ -187,15 +185,15 @@ console.log(`[幸运护符调试] 触发了！凶手=${killer.username ?? killer
 | 物品放不进饰品槽 | `tag('curios:槽位名')` 拼错；或物品没挂 `attachCapability` |
 | 装上没效果 | 两处物品 ID 不一致（第一步 create、第二步 CuriosStrategyModel）；或事件名拼写错误 |
 | 策略函数报错 | `event.source.actual` 可能为 null（如摔落伤害），用前判空 |
-| 提示显示英文键名原文 | 翻译键与第三步代码不一致，或 zh_cn.json 逗号语法错误 |
-| `entity_spawned` 不触发 | 佩戴玩家距离生成点超过 128 格（框架设计如此） |
-| 想看报错详情 | `logs/latest.log` 搜 `Error`，KubeJS 会标明文件和行号 |
+| 提示显示英文键名原文 | 翻译键与第三步不一致，或 zh_cn.json 逗号语法错误 |
+| `entity_spawned` 不触发 | 佩戴玩家距生成点超过 128 格（框架设计） |
+| 查看报错详情 | `logs/latest.log` 搜 `Error`，KubeJS 会标明文件与行号 |
 
 ---
 
 ## 7. 进阶：新建饰品槽位
 
-现有槽位：**熏香 incense / 回忆 memory / 奇迹 miracle / 誓言 oath / 见证 witness**（[data/kubejs/curios/slots/](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/data/kubejs/curios/slots/)）。要新建一个槽位（以 `trinket` 为例）需要 3 处改动：
+现有槽位：**熏香 incense / 回忆 memory / 奇迹 miracle / 誓言 oath / 见证 witness**（[data/kubejs/curios/slots/](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/data/kubejs/curios/slots/)）。新建槽位（以 `trinket` 为例）需 3 处改动：
 
 **① 槽位定义**：新建 `kubejs/data/kubejs/curios/slots/trinket.json`：
 
@@ -228,11 +226,11 @@ console.log(`[幸运护符调试] 触发了！凶手=${killer.username ?? killer
 
 | # | 文件 | 改动 |
 |---|---|---|
-| ① | `startup_scripts/item/curios/oath.js` | 追加 `event.create(...)` 一段 |
+| ① | `startup_scripts/item/curios/oath.js` | 追加 `event.create(...)` |
 | ② | `server_scripts/domain/item/curios/oath/lucky_charm.js` | 新建（完整代码见第 3 节） |
 | ③ | `client_scripts/tooltips/curios/oath/lucky_charm.js` | 新建（提示文字） |
 | ④ | `assets/kubejs/lang/zh_cn.json` | 追加翻译 |
 | 贴图 | `assets/kubejs/textures/item/curios/lucky_charm.png` | 16×16 png（可选） |
 | 新槽位（可选） | `data/kubejs/curios/slots/trinket.json` + 槽位贴图 + `curios.identifier.trinket` | 见第 7 节 |
 
-**换个饰品做？** 全局替换 `lucky_charm` 为新 ID、换一个槽位标签、照第 3 节的事件表换事件——流程完全相同。
+**复用流程**：全局替换 `lucky_charm` 为新 ID、换槽位标签、按第 3 节事件表换事件。
