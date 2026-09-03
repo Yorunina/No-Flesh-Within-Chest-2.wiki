@@ -8,7 +8,7 @@
 
 | **扩展包** | **作者** | **下载链接** | **简介** |
 |---|---|---|---|
-| **生物工厂** | six_ears | [夸克网盘](https://pan.baidu.com/s/1FybfsMWVDePHtUmZ1RVVzg?pwd=gurc) | 暂无 |
+| **生物工厂** | six_ears | [百度网盘](https://pan.baidu.com/s/1FybfsMWVDePHtUmZ1RVVzg?pwd=gurc) | 暂无 |
 | **黑流树海** | 希希的握力计 | [夸克网盘](https://pan.quark.cn/s/14899ff34893?pwd=8Vek) | 暂无 |
 | **灾厄殁王** | 胡思乱想的夜明 | [夸克网盘](https://pan.quark.cn/s/f65ea0aa207c?pwd=UX68) | 暂无 |
 
