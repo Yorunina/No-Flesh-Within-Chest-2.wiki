@@ -4,27 +4,27 @@
 
 ## 扩展包
 
-[扩展包](zh-cn/Extension-Pack.md) —— 由于本整合包在开发范式上几乎将所有的内容都提升到了Kubejs层。因而本整合天然适合任何Kubejs开发者为其制作扩展包。
+[扩展包](https://github.com/Yorunina/No-Flesh-Within-Chest-2/wiki/Extension-Pack) —— 由于本整合包在开发范式上几乎将所有的内容都提升到了Kubejs层。因而本整合天然适合任何Kubejs开发者为其制作扩展包。
 
 你可以通过扩展包扩展几乎所有整合包内看到的相关内容，但由于目前扩展包形式仍旧较为原始，在最终的分发场景上可能会有部分困难——这也是长期来看需要解决的问题。
 
-如果你是用户，你可以在[扩展包](zh-cn/Extension-Pack.md)这里下载到我已知信息的扩展包。
+如果你是用户，你可以在[扩展包](https://github.com/Yorunina/No-Flesh-Within-Chest-2/wiki/Extension-Pack)这里下载到我已知信息的扩展包。
 
 ## 教程索引
 
 | 教程 | 内容 | 涉及目录 |
 |---|---|---|
-| [器官添加教程](zh-cn/Organ-Tutorial.md) | 注册一个器官物品：器官属性、事件效果、tooltip、翻译、贴图的完整流程 | `startup_scripts` · `server_scripts` · `client_scripts` |
-| [精英怪词条添加教程](zh-cn/Champion-Affix-Tutorial.md) | 为精英怪框架添加新词条：策略函数、赋予方式、Jade 颜色显示 | `server_scripts` · `client_scripts` |
-| [胸腔类型添加教程](zh-cn/Chest-Cavity-Type-Tutorial.md) | 定义新的 `cc_inventory_types` GUI 布局、绑定生物默认器官、生成对应注射器 | `data` · `startup_scripts` |
-| [饰品添加教程](zh-cn/Curios-Tutorial.md) | 添加饰品（熏香/记忆/奇迹等槽位）与 CuriosStrategy 策略效果 | `startup_scripts` · `server_scripts` · `client_scripts` |
-| [Tetra 工具添加教程](zh-cn/Tetra-Tool-Tutorial.md) | 自定义 Tetra 模块化工具：模块/图纸/打磨数据包、效果脚本、贴图与图标 | `data` · `startup_scripts` · `server_scripts` · `assets` |
+| [器官添加教程](https://github.com/Yorunina/No-Flesh-Within-Chest-2/wiki/Organ-Tutorial) | 注册一个器官物品：器官属性、事件效果、tooltip、翻译、贴图的完整流程 | `startup_scripts` · `server_scripts` · `client_scripts` |
+| [精英怪词条添加教程](https://github.com/Yorunina/No-Flesh-Within-Chest-2/wiki/Champion-Affix-Tutorial) | 为精英怪框架添加新词条：策略函数、赋予方式、Jade 颜色显示 | `server_scripts` · `client_scripts` |
+| [胸腔类型添加教程](https://github.com/Yorunina/No-Flesh-Within-Chest-2/wiki/Chest-Cavity-Type-Tutorial) | 定义新的 `cc_inventory_types` GUI 布局、绑定生物默认器官、生成对应注射器 | `data` · `startup_scripts` |
+| [饰品添加教程](https://github.com/Yorunina/No-Flesh-Within-Chest-2/wiki/Curios-Tutorial) | 添加饰品（熏香/记忆/奇迹等槽位）与 CuriosStrategy 策略效果 | `startup_scripts` · `server_scripts` · `client_scripts` |
+| [Tetra 工具添加教程](https://github.com/Yorunina/No-Flesh-Within-Chest-2/wiki/Tetra-Tool-Tutorial) | 自定义 Tetra 模块化工具：模块/图纸/打磨数据包、效果脚本、贴图与图标 | `data` · `startup_scripts` · `server_scripts` · `assets` |
 
 > 建议从**器官添加教程**入手——器官系统是核心，其余系统的事件框架与之同构。
 
 ## AI 辅助开发
 
-[AI-Guide（AI 引导词）](AI-Guide.md) — 整合包开发规范的机器可读版本。**复制全文**发给任意 AI（作为首条消息或系统提示词），即可在零项目上下文下生成符合本整合包框架规范的 KubeJS 代码。
+[AI-Guide（AI 引导词）](https://github.com/Yorunina/No-Flesh-Within-Chest-2/wiki/AI-Guide) — 整合包开发规范的机器可读版本。**复制全文**发给任意 AI（作为首条消息或系统提示词），即可在零项目上下文下生成符合本整合包框架规范的 KubeJS 代码。
 
 ## 相关链接
 

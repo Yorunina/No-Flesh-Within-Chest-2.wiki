@@ -11,3 +11,7 @@
 ### AI 辅助开发
 
 * [AI 引导文档](https://github.com/Yorunina/No-Flesh-Within-Chest-2/wiki/AI-Guide)
+
+### 扩展包
+
+* [扩展包](https://github.com/Yorunina/No-Flesh-Within-Chest-2/wiki/Extension-Pack)
