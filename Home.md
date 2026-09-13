@@ -18,7 +18,7 @@
 | [精英怪词条添加教程](https://github.com/Yorunina/No-Flesh-Within-Chest-2/wiki/Champion-Affix-Tutorial) | 为精英怪框架添加新词条：策略函数、赋予方式、Jade 颜色显示 | `server_scripts` · `client_scripts` |
 | [胸腔类型添加教程](https://github.com/Yorunina/No-Flesh-Within-Chest-2/wiki/Chest-Cavity-Type-Tutorial) | 定义新的 `cc_inventory_types` GUI 布局、绑定生物默认器官、生成对应注射器 | `data` · `startup_scripts` |
 | [饰品添加教程](https://github.com/Yorunina/No-Flesh-Within-Chest-2/wiki/Curios-Tutorial) | 添加饰品（熏香/记忆/奇迹等槽位）与 CuriosStrategy 策略效果 | `startup_scripts` · `server_scripts` · `client_scripts` |
-| [Tetra 工具添加教程](https://github.com/Yorunina/No-Flesh-Within-Chest-2/wiki/Tetra-Tool-Tutorial) | 自定义 Tetra 模块化工具：模块/图纸/打磨数据包、效果脚本、贴图与图标 | `data` · `startup_scripts` · `server_scripts` · `assets` |
+| [Tetra 工具添加教程](https://github.com/Yorunina/No-Flesh-Within-Chest-2/wiki/Tetra-Tool-Tutorial) | 自定义 Tetra 6.17 / TetraWear 模块：模块/图纸解锁/打磨、效果脚本、属性条、能量 | `data` · `startup_scripts` · `server_scripts` · `client_scripts` · `assets` |
 
 > 建议从**器官添加教程**入手——器官系统是核心，其余系统的事件框架与之同构。
 

@@ -45,7 +45,7 @@ flowchart TD
 | 步骤 | 文件 | 做什么 |
 |---|---|---|
 | ① | `kubejs/server_scripts/domain/entity/champion/test_affix.js` | 新建文件（效果 + 登记） |
-| ② | [zh_cn.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/assets/kubejs/lang/zh_cn.json) + [jade/champion.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/client_scripts/domain/jade/champion.js) | 词条名翻译 + Jade 显示颜色（颜色可选） |
+| ② | [zh_cn.json](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/assets/kubejs/lang/zh_cn.json) + [jade/champion.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/client_scripts/domain/jade/champion.js) | 词条名翻译 + `RegistryChampionColor` 注册 Jade 颜色（颜色可选） |
 | 调试 | [debug.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/server_scripts/debug.js) | 追加木棍右键生成钩子（第4节，验证用） |
 
 > 词条**不需要注册物品**，它只是生物身上的数据标签 + 一段策略代码。
@@ -103,10 +103,15 @@ RegistryChampionStrategy(
 - `%s` 会被替换为罗马数字等级（I、II、III……）；
 - 键名格式固定：`champion.affix.<词条id>.name`。
 
-**Jade 颜色（可选）**：Jade 顶栏以颜色区分词条。打开 [client_scripts/domain/jade/champion.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/client_scripts/domain/jade/champion.js)，在 `ChampionColorConfig` 里追加：
+**Jade 颜色（可选）**：Jade 顶栏以颜色区分词条。整合包本体可在 [client_scripts/domain/jade/champion.js](https://github.com/Yorunina/No-Flesh-Within-Chest-2/blob/main/kubejs/client_scripts/domain/jade/champion.js) 里调用 `RegistryChampionColor`；附属内容包需从 Kubeloader 取出后再注册：
 
 ```js
-'test_affix': '#00e4a0',
+// 整合包本体
+RegistryChampionColor('test_affix', '#00e4a0')
+
+// 附属内容包
+const _RegistryChampionColor = ContentPacks.getShared('RegistryChampionColor')
+_RegistryChampionColor('test_affix', '#00e4a0')
 ```
 
 不加则无专属颜色，不影响显示。
@@ -180,7 +185,7 @@ console.log(`[测试词条调试] 触发，等级=${championLevel}`)
 |---|---|---|
 | ① | `server_scripts/domain/entity/champion/test_affix.js` | 新建（完整代码见第 2 节） |
 | ② | `assets/kubejs/lang/zh_cn.json` | 追加 `champion.affix.test_affix.name` |
-| ③（可选） | `client_scripts/domain/jade/champion.js` | `ChampionColorConfig` 追加颜色 |
+| ③（可选） | `client_scripts/domain/jade/champion.js`（附属包走 Kubeloader） | `RegistryChampionColor(词条id, 颜色)` |
 | 调试（临时） | `server_scripts/debug.js` | 追加木棍生成钩子（验证完删除） |
 
 ---
